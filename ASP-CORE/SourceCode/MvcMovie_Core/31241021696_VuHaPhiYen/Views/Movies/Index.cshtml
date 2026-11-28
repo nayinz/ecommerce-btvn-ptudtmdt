@@ -1,0 +1,37 @@
+@model IEnumerable<_31241021696_VuHaPhiYen.Models.Movie>
+@{
+    ViewData["Title"] = "Phim đang chiếu";
+}
+
+<section class="movie-page-heading">
+    <p class="cinema-eyebrow">CINEBOOK · RẠP PHIM CỦA BẠN</p>
+    <h1>Chọn phim, tận hưởng màn ảnh lớn</h1>
+    <p>Khám phá những bộ phim đang được yêu thích và chọn phim cho buổi xem tiếp theo.</p>
+</section>
+
+<div class="movie-grid">
+    @foreach (var item in Model)
+    {
+        <article class="movie-card">
+            <div class="movie-poster">
+                <img src="@item.PicturePath" alt="Poster phim @item.Title" loading="lazy" />
+                <span class="movie-rating" aria-label="Xếp hạng @item.Rated trên 5">★ @item.Rated</span>
+            </div>
+            <div class="movie-card-body">
+                <div class="movie-card-meta">
+                    <span class="movie-genre">@(item.GenreObj?.Name ?? "Đang cập nhật")</span>
+                    <span>@item.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                </div>
+                <h2 class="movie-card-title">@item.Title</h2>
+                @if (!string.IsNullOrWhiteSpace(item.Summary))
+                {
+                    <p class="movie-card-summary">@item.Summary</p>
+                }
+                <div class="movie-card-footer">
+                    <span class="movie-price">@item.Price.ToString("N0") <small>₫</small></span>
+                    <a class="btn btn-primary movie-book-button" asp-action="AddToCart" asp-route-id="@item.ID">Đặt vé</a>
+                </div>
+            </div>
+        </article>
+    }
+</div>

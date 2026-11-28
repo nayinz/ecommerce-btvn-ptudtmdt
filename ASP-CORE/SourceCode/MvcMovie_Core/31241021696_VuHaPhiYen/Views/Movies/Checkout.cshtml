@@ -1,0 +1,102 @@
+@model _31241021696_VuHaPhiYen.Models.ShippingDetail
+@{
+    ViewData["Title"] = "Thanh toán";
+    var order = ViewBag.Order as _31241021696_VuHaPhiYen.Models.HoaDon;
+    var hasItems = order?.ChiTietHoaDons?.Count > 0;
+}
+
+<section class="checkout-page">
+    <div class="checkout-heading">
+        <p class="cinema-eyebrow">ĐẶT VÉ CINEBOOK</p>
+        <h1>Hoàn tất đặt vé</h1>
+        <p>Kiểm tra phim đã chọn và điền thông tin để hoàn tất đơn hàng.</p>
+    </div>
+
+    <div class="checkout-progress" aria-label="Tiến trình đặt vé">
+        <div class="checkout-progress-step is-complete"><span>1</span> Chọn phim</div>
+        <div class="checkout-progress-step is-current" aria-current="step"><span>2</span> Thông tin</div>
+        <div class="checkout-progress-step"><span>3</span> Hoàn tất</div>
+    </div>
+
+    <div class="checkout-layout">
+        <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+            <div class="checkout-panel-heading">
+                <span class="checkout-panel-icon" aria-hidden="true">▤</span>
+                <div>
+                    <p class="cinema-eyebrow">ĐƠN HÀNG</p>
+                    <h2 id="checkout-summary-title">Phim đã chọn</h2>
+                </div>
+            </div>
+
+            @if (hasItems)
+            {
+                <div class="checkout-order-items">
+                    @foreach (var line in order.ChiTietHoaDons)
+                    {
+                        var title = line.MovieObj?.Title ?? "Phim đã chọn";
+                        var price = line.MovieObj?.Price ?? 0;
+                        <div class="checkout-order-item">
+                            <div>
+                                <strong>@title</strong>
+                                <span>@line.SoLuong vé</span>
+                            </div>
+                            <strong>@((price * line.SoLuong).ToString("N0")) ₫</strong>
+                        </div>
+                    }
+                </div>
+                <div class="checkout-order-total">
+                    <span>Tổng tiền</span>
+                    <strong>@order.TongTien.ToString("N0") ₫</strong>
+                </div>
+                <p class="checkout-summary-note">Vui lòng kiểm tra thông tin trước khi xác nhận.</p>
+            }
+            else
+            {
+                <p class="checkout-empty-message">Giỏ hàng của bạn chưa có phim nào.</p>
+                <a class="btn btn-outline-primary" asp-action="Index">Khám phá phim</a>
+            }
+        </aside>
+
+        <section class="checkout-form-panel" aria-labelledby="checkout-form-title">
+            <div class="checkout-panel-heading">
+                <span class="checkout-panel-icon" aria-hidden="true">02</span>
+                <div>
+                    <p class="cinema-eyebrow">THÔNG TIN LIÊN HỆ</p>
+                    <h2 id="checkout-form-title">Thông tin đặt vé</h2>
+                </div>
+            </div>
+
+            <form asp-action="Checkout" method="post">
+                <div asp-validation-summary="ModelOnly" class="checkout-validation-summary"></div>
+                <div class="checkout-fields">
+                    <div class="checkout-field">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" autocomplete="name" placeholder="Họ và tên" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="checkout-field">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" type="email" class="form-control" autocomplete="email" placeholder="email@example.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="checkout-field checkout-field-wide">
+                        <label asp-for="Address" class="form-label">Địa chỉ liên hệ</label>
+                        <input asp-for="Address" class="form-control" autocomplete="street-address" placeholder="Số nhà, đường, quận/huyện" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    <div class="checkout-field">
+                        <label asp-for="Mobile" class="form-label">Số điện thoại</label>
+                        <input asp-for="Mobile" type="tel" class="form-control" autocomplete="tel" placeholder="Số điện thoại liên hệ" />
+                        <span asp-validation-for="Mobile" class="text-danger"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary checkout-submit">Xác nhận đặt vé</button>
+                <a class="checkout-back-link" asp-action="Index">← Tiếp tục chọn phim</a>
+            </form>
+        </section>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

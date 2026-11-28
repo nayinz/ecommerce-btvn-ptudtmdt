@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <title>@ViewData["Title"] - CineBook</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="cinema-body">
+    <header class="cinema-header">
+        <nav class="navbar navbar-expand-lg navbar-dark cinema-navbar" aria-label="Điều hướng chính">
+            <div class="container">
+                <a class="navbar-brand cinema-brand" asp-area="" asp-controller="Movies" asp-action="Index">
+                    <span class="cinema-brand-mark" aria-hidden="true">CB</span>
+                    <span class="cinema-brand-copy">
+                        <strong>CineBook</strong>
+                        <small>ĐẶT VÉ · CHỌN PHIM · TẬN HƯỞNG</small>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cinemaNavigation" aria-controls="cinemaNavigation"
+                        aria-expanded="false" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="cinemaNavigation">
+                    <ul class="navbar-nav cinema-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Movies" asp-action="Index">Phim đang chiếu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Chính sách</a>
+                        </li>
+                    </ul>
+                    <div class="cinema-account">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main" class="container cinema-main">
+            @RenderBody()
+    </main>
+
+    <footer class="cinema-footer">
+        <div class="container">
+            <div class="cinema-footer-top">
+                <div>
+                    <a class="cinema-footer-brand" asp-area="" asp-controller="Movies" asp-action="Index">CineBook</a>
+                    <p>Chọn bộ phim yêu thích, đặt vé và tận hưởng màn ảnh lớn.</p>
+                </div>
+                <nav class="cinema-footer-links" aria-label="Liên kết cuối trang">
+                    <a asp-area="" asp-controller="Movies" asp-action="Index">Phim đang chiếu</a>
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy">Chính sách</a>
+                </nav>
+            </div>
+            <div class="cinema-footer-bottom">
+                <span>&copy; @DateTime.Now.Year – 31241021696_VuHaPhiYen</span>
+                <span>Hẹn gặp bạn tại rạp.</span>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
